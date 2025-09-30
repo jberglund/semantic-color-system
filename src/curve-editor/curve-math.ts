@@ -53,7 +53,7 @@ export const findTForX = (targetX: number, getBezierValue: (t: number) => Point)
     t = (tMin + tMax) / 2;
   }
 
-  return t;
+  return Number(t.toPrecision(3));
 };
 
 // Sample a curve at specific x values (normalized 0-1)

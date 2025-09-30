@@ -76,7 +76,7 @@ const styles = /*css*/ `
   }
 
   .data-point {
-    fill: red;
+    fill: black;
     stroke: white;
     stroke-width: 2px;
     pointer-events: none;
@@ -600,12 +600,12 @@ export class CurveEditor extends HTMLElement {
   }
 
   private pixelToNormalized(point: Point): Point {
+    const x = (point.x - this.padding) / (this.chartWidth - 2 * this.padding);
+    const y = this.min + (1 - (point.y - this.padding) / (this.chartHeight - 2 * this.padding)) * (this.max - this.min);
+    
     return {
-      x: (point.x - this.padding) / (this.chartWidth - 2 * this.padding),
-      y:
-        this.min +
-        (1 - (point.y - this.padding) / (this.chartHeight - 2 * this.padding)) *
-          (this.max - this.min),
+      x: Math.round(x * 1000) / 1000,
+      y: Math.round(y * 1000) / 1000,
     };
   }
 
@@ -628,6 +628,7 @@ export class CurveEditor extends HTMLElement {
 
     const svgPoint = this.screenToSvg({ x: event.clientX, y: event.clientY });
     const normalizedPoint = this.pixelToNormalized(svgPoint);
+    console.log(normalizedPoint);
 
     switch (this.dragTarget) {
       case 'start':
