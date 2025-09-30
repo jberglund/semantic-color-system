@@ -1,0 +1,17 @@
+{
+  "name": "semantic-color-system",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --watch index.html",
+    "lint": "bun lint",
+    "format": "bun fmt"
+  },
+  "devDependencies": {
+    "@types/bun": "1.2.22"
+  },
+  "peerDependencies": {
+    "typescript": "5.9.2"
+  }
+}
